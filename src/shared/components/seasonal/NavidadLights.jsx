@@ -1,23 +1,52 @@
-const BULBS = 20;
+import { useEffect, useState } from 'react';
+
 const COLORS = ['#EF4444', '#FACC15', '#22C55E', '#3B82F6', '#F97316'];
+
+// En el celular van más lamparitas y más chicas (ver .navidad-lights--movil en globals.css).
+const BULBS_ESCRITORIO = 20;
+const BULBS_MOVIL = 30;
+const MOVIL_QUERY = '(max-width: 640px)';
+
+function useEsMovil() {
+  const [esMovil, setEsMovil] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia?.(MOVIL_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia?.(MOVIL_QUERY);
+    if (!mq) return;
+    const onChange = (e) => setEsMovil(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return esMovil;
+}
 
 // Cable en guirnalda: sube en los extremos de cada tramo y cae en el centro,
 // donde cuelga cada lamparita. Coordenadas en un viewBox de 100 x 10.
-const step = 100 / BULBS;
-const wirePath =
-  'M0,1 ' +
-  Array.from({ length: BULBS }, (_, i) => {
-    const center = (i + 0.5) * step;
-    const end = (i + 1) * step;
-    return `Q${center},13 ${end},1`;
-  }).join(' ');
+function armarGuirnalda(cantidad) {
+  const step = 100 / cantidad;
+  const wirePath =
+    'M0,1 ' +
+    Array.from({ length: cantidad }, (_, i) => {
+      const center = (i + 0.5) * step;
+      const end = (i + 1) * step;
+      return `Q${center},13 ${end},1`;
+    }).join(' ');
 
-const bulbs = Array.from({ length: BULBS }, (_, i) => ({
-  left: (i + 0.5) * step,
-  color: COLORS[i % COLORS.length],
-  duration: 1.2 + ((i * 7) % 10) / 10, // 1.2s – 2.1s
-  delay: -((i * 3) % 8) / 4, // desfasadas para que no titilen todas juntas
-}));
+  const bulbs = Array.from({ length: cantidad }, (_, i) => ({
+    left: (i + 0.5) * step,
+    color: COLORS[i % COLORS.length],
+    duration: 1.2 + ((i * 7) % 10) / 10, // 1.2s – 2.1s
+    delay: -((i * 3) % 8) / 4, // desfasadas para que no titilen todas juntas
+  }));
+
+  return { wirePath, bulbs };
+}
+
+const GUIRNALDA_ESCRITORIO = armarGuirnalda(BULBS_ESCRITORIO);
+const GUIRNALDA_MOVIL = armarGuirnalda(BULBS_MOVIL);
 
 // Destellos sobre el header (posiciones en %).
 const sparkles = [
@@ -32,6 +61,9 @@ const sparkles = [
 ];
 
 export default function NavidadLights() {
+  const esMovil = useEsMovil();
+  const { wirePath, bulbs } = esMovil ? GUIRNALDA_MOVIL : GUIRNALDA_ESCRITORIO;
+
   return (
     <>
       <div className="navidad-sparkles" aria-hidden="true">
@@ -51,7 +83,10 @@ export default function NavidadLights() {
         ))}
       </div>
 
-      <div className="navidad-lights" aria-hidden="true">
+      <div
+        className={`navidad-lights${esMovil ? ' navidad-lights--movil' : ''}`}
+        aria-hidden="true"
+      >
         <svg
           className="navidad-wire"
           viewBox="0 0 100 10"

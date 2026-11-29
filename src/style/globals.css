@@ -325,6 +325,40 @@ html.navidad nav {
   to   { opacity: 1;    box-shadow: 0 0 8px 3px var(--bulb), 0 0 18px 6px color-mix(in srgb, var(--bulb) 45%, transparent); }
 }
 
+/* Celular: más lamparitas (ver NavidadLights.jsx) y más chicas, con brillo más suave */
+.navidad-lights--movil {
+  height: 18px;
+}
+
+.navidad-lights--movil .navidad-wire {
+  height: 9px;
+}
+
+.navidad-lights--movil .navidad-wire path {
+  stroke-width: 1.5px;
+}
+
+.navidad-lights--movil .navidad-bulb {
+  top: 6px;
+  width: 5px;
+  height: 7px;
+  margin-left: -2.5px;
+  box-shadow: 0 0 3px 1px var(--bulb);
+  animation-name: navidad-bulb-movil;
+}
+
+.navidad-lights--movil .navidad-bulb::before {
+  top: -2px;
+  width: 3px;
+  height: 2px;
+  margin-left: -1.5px;
+}
+
+@keyframes navidad-bulb-movil {
+  from { opacity: 0.4; box-shadow: 0 0 1px 0 var(--bulb); }
+  to   { opacity: 1;   box-shadow: 0 0 4px 1px var(--bulb), 0 0 8px 2px color-mix(in srgb, var(--bulb) 40%, transparent); }
+}
+
 /* Destellos sobre el header */
 .navidad-sparkles {
   position: absolute;
