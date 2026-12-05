@@ -386,6 +386,31 @@ html.navidad nav {
   50%      { opacity: 1;   transform: scale(1); }
 }
 
+/* Modo claro: el dorado no se distingue sobre el navbar blanco, así que los
+   destellos toman los colores de la guirnalda y el navbar un tinte navideño suave */
+html.navidad:not(.dark) nav {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #FEF2F2 70%,
+    #FDF2F8 100%
+  );
+}
+
+html:not(.dark) .navidad-tono-0 { --spark: #DC2626; }
+html:not(.dark) .navidad-tono-1 { --spark: #16A34A; }
+html:not(.dark) .navidad-tono-2 { --spark: #D97706; }
+
+html:not(.dark) .navidad-sparkle {
+  color: var(--spark);
+  text-shadow: 0 0 3px color-mix(in srgb, var(--spark) 45%, transparent);
+}
+
+html:not(.dark) .navidad-dot {
+  background: var(--spark);
+  box-shadow: 0 0 4px 1px color-mix(in srgb, var(--spark) 40%, transparent);
+}
+
 /* Footer con borde festivo */
 html.navidad footer {
   border-top: 6px solid transparent;
