@@ -71,8 +71,8 @@ function armarDestellos(cantidad, semilla) {
   }));
 }
 
-const DESTELLOS_ESCRITORIO = armarDestellos(45, 7);
-const DESTELLOS_MOVIL = armarDestellos(20, 7);
+const DESTELLOS_ESCRITORIO = armarDestellos(100, 7);
+const DESTELLOS_MOVIL = armarDestellos(45, 7);
 
 export default function NavidadLights() {
   const esMovil = useEsMovil();
