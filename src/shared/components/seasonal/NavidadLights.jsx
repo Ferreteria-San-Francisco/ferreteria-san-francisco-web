@@ -63,6 +63,9 @@ function armarDestellos(cantidad, semilla) {
     // 1 de cada 3 es una estrellita ✦, el resto son puntitos de luz
     estrella: i % 3 === 0,
     size: i % 3 === 0 ? 0.55 + rand() * 0.45 : 2 + rand() * 2.5,
+    // En modo claro cada destello toma un color de la guirnalda (rojo, verde o
+    // dorado); las estrellitas van rotando de color entre sí.
+    tono: (i + Math.floor(i / 3)) % 3,
     duration: 2.4 + rand() * 2.4,
     delay: -rand() * 5,
   }));
@@ -83,7 +86,7 @@ export default function NavidadLights() {
           s.estrella ? (
             <span
               key={i}
-              className="navidad-sparkle"
+              className={`navidad-sparkle navidad-tono-${s.tono}`}
               style={{
                 left: `${s.left}%`,
                 top: `${s.top}%`,
@@ -97,7 +100,7 @@ export default function NavidadLights() {
           ) : (
             <span
               key={i}
-              className="navidad-dot"
+              className={`navidad-dot navidad-tono-${s.tono}`}
               style={{
                 left: `${s.left}%`,
                 top: `${s.top}%`,
