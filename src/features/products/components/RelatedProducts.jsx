@@ -14,8 +14,10 @@ export default function RelatedProducts({ category, currentProductId }) {
   if (related.length === 0) return null;
 
   return (
-    <section className="mt-12 pt-8 border-t border-gray-200">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">Productos Relacionados</h2>
+    <section className="mt-12 pt-8 border-t" style={{ borderColor: 'var(--app-border)' }}>
+      <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--app-text)' }}>
+        Productos Relacionados
+      </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
         {related.map(product => (
           <ProductCard key={product.id} product={product} />
