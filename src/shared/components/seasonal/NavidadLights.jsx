@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 
-const COLORS = ['#EF4444', '#FACC15', '#22C55E', '#3B82F6', '#F97316'];
+// Guirnalda clásica de lucecitas: rojo, amarillo y verde alternados.
+const COLORS = ['#F43F5E', '#FACC15', '#22C55E'];
 
-// En el celular van más lamparitas y más chicas (ver .navidad-lights--movil en globals.css).
-const BULBS_ESCRITORIO = 20;
-const BULBS_MOVIL = 30;
+// Lucecitas chiquitas y tupidas, una cada ~25px (ver .navidad-lights--movil en globals.css).
+const BULBS_ESCRITORIO = 60;
+const BULBS_MOVIL = 24;
 const MOVIL_QUERY = '(max-width: 640px)';
 
 function useEsMovil() {
@@ -23,22 +24,22 @@ function useEsMovil() {
   return esMovil;
 }
 
-// Cable en guirnalda: sube en los extremos de cada tramo y cae en el centro,
-// donde cuelga cada lamparita. Coordenadas en un viewBox de 100 x 10.
+// Cable casi recto con una ondita suave entre lucecita y lucecita, que cuelgan
+// justo debajo. Coordenadas en un viewBox de 100 x 10.
 function armarGuirnalda(cantidad) {
   const step = 100 / cantidad;
   const wirePath =
-    'M0,1 ' +
+    'M0,3 ' +
     Array.from({ length: cantidad }, (_, i) => {
       const center = (i + 0.5) * step;
       const end = (i + 1) * step;
-      return `Q${center},13 ${end},1`;
+      return `Q${center},9 ${end},3`;
     }).join(' ');
 
   const bulbs = Array.from({ length: cantidad }, (_, i) => ({
     left: (i + 0.5) * step,
     color: COLORS[i % COLORS.length],
-    duration: 1.2 + ((i * 7) % 10) / 10, // 1.2s – 2.1s
+    duration: 1.4 + ((i * 7) % 10) / 10, // 1.4s – 2.3s
     delay: -((i * 3) % 8) / 4, // desfasadas para que no titilen todas juntas
   }));
 
@@ -48,39 +49,66 @@ function armarGuirnalda(cantidad) {
 const GUIRNALDA_ESCRITORIO = armarGuirnalda(BULBS_ESCRITORIO);
 const GUIRNALDA_MOVIL = armarGuirnalda(BULBS_MOVIL);
 
-// Destellos sobre el header (posiciones en %).
-const sparkles = [
-  { left: 4, top: 30, size: 0.8, delay: 0 },
-  { left: 18, top: 70, size: 0.6, delay: 1.1 },
-  { left: 31, top: 25, size: 0.9, delay: 2.3 },
-  { left: 44, top: 65, size: 0.7, delay: 0.6 },
-  { left: 57, top: 35, size: 0.6, delay: 1.8 },
-  { left: 69, top: 75, size: 0.8, delay: 2.9 },
-  { left: 81, top: 28, size: 0.7, delay: 0.3 },
-  { left: 93, top: 62, size: 0.9, delay: 1.5 },
-];
+// Pseudo-aleatorio con semilla fija: los destellos quedan siempre en el mismo
+// lugar (no cambian entre renders) pero sin verse en fila.
+function armarDestellos(cantidad, semilla) {
+  let s = semilla;
+  const rand = () => {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+  return Array.from({ length: cantidad }, (_, i) => ({
+    left: ((i + rand()) / cantidad) * 100,
+    top: 10 + rand() * 80,
+    // 1 de cada 3 es una estrellita ✦, el resto son puntitos de luz
+    estrella: i % 3 === 0,
+    size: i % 3 === 0 ? 0.55 + rand() * 0.45 : 2 + rand() * 2.5,
+    duration: 2.4 + rand() * 2.4,
+    delay: -rand() * 5,
+  }));
+}
+
+const DESTELLOS_ESCRITORIO = armarDestellos(45, 7);
+const DESTELLOS_MOVIL = armarDestellos(20, 7);
 
 export default function NavidadLights() {
   const esMovil = useEsMovil();
   const { wirePath, bulbs } = esMovil ? GUIRNALDA_MOVIL : GUIRNALDA_ESCRITORIO;
+  const destellos = esMovil ? DESTELLOS_MOVIL : DESTELLOS_ESCRITORIO;
 
   return (
     <>
       <div className="navidad-sparkles" aria-hidden="true">
-        {sparkles.map((s, i) => (
-          <span
-            key={i}
-            className="navidad-sparkle"
-            style={{
-              left: `${s.left}%`,
-              top: `${s.top}%`,
-              fontSize: `${s.size}rem`,
-              animationDelay: `${s.delay}s`,
-            }}
-          >
-            ✦
-          </span>
-        ))}
+        {destellos.map((s, i) =>
+          s.estrella ? (
+            <span
+              key={i}
+              className="navidad-sparkle"
+              style={{
+                left: `${s.left}%`,
+                top: `${s.top}%`,
+                fontSize: `${s.size}rem`,
+                animationDuration: `${s.duration}s`,
+                animationDelay: `${s.delay}s`,
+              }}
+            >
+              ✦
+            </span>
+          ) : (
+            <span
+              key={i}
+              className="navidad-dot"
+              style={{
+                left: `${s.left}%`,
+                top: `${s.top}%`,
+                width: `${s.size}px`,
+                height: `${s.size}px`,
+                animationDuration: `${s.duration}s`,
+                animationDelay: `${s.delay}s`,
+              }}
+            />
+          )
+        )}
       </div>
 
       <div

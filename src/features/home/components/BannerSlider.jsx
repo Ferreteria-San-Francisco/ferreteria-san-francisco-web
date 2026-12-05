@@ -4,6 +4,7 @@ import Slide1 from "../../../assets/images/banner/banner-slide1.jpg";
 import Slide2 from "../../../assets/images/banner/banner-slide2.jpg";
 import Slide3 from "../../../assets/images/banner/banner-slide3.jpg";
 import Slide4 from "../../../assets/images/banner/banner-slide4.webp";
+import Slide5 from "../../../assets/images/banner/banner-slide5.webp";
 
 const slides = [
   {
@@ -30,7 +31,13 @@ const slides = [
     "Ferretería, electricidad, sanitarios, herramientas, construcción, aberturas, forrajería, bicicletería, gas y más",
   image: Slide4,
   titleColor: "text-primary-light", 
-  }
+  },
+  {
+    title: "Un local repleto de productos",
+    subtitle: "Vení a recorrerlo: lo que buscás para tu casa o tu obra, seguro lo tenemos",
+    image: Slide5,
+    titleColor: "text-primary-light",
+  },
 ];
 
 export default function BannerSlider() {
