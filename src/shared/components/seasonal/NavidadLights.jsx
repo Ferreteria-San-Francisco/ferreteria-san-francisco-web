@@ -89,8 +89,8 @@ function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida, tamanos) {
   return { wirePath, bulbs, viewBox: `0 0 100 ${alto}` };
 }
 
-const CALIDA_ESCRITORIO = armarGuirnaldaCalida(7, 11, 30, 20, [3, 4, 5, 7]);
-const CALIDA_MOVIL = armarGuirnaldaCalida(3, 9, 22, 14, [2.5, 3, 4, 5]);
+const CALIDA_ESCRITORIO = armarGuirnaldaCalida(12, 8, 30, 16, [3, 4, 5, 7]);
+const CALIDA_MOVIL = armarGuirnaldaCalida(5, 6, 22, 11, [2.5, 3, 4, 5]);
 
 // Pseudo-aleatorio con semilla fija: los destellos quedan siempre en el mismo
 // lugar (no cambian entre renders) pero sin verse en fila.
