@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import HeroImg from '../../../assets/images/hero-ferreteria.jpg';
 import { isNavidad } from '../../../shared/config/seasonal.js';
 
-const WHATSAPP_NUMBER = '5491131509571';
+import { WHATSAPP_PERSONAL as WHATSAPP_NUMBER } from '../../../shared/config/contacto.js';
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     'Hola, quería hacer una consulta.'
 )}`;
