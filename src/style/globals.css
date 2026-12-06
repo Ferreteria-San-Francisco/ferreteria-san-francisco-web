@@ -457,31 +457,28 @@ html:not(.dark) .navidad-calida { display: none; }
   vector-effect: non-scaling-stroke;
 }
 
+/* Cada lamparita trae su tamaño en px como font-size (desde el componente):
+   el cuerpo y el resplandor se miden en em y crecen con ella. */
 .navidad-calida-bulb {
   position: absolute;
-  width: 4px;
-  height: 4px;
-  margin: -1px 0 0 -2px;
+  width: 1em;
+  height: 1em;
+  transform: translate(-50%, -30%);
   border-radius: 9999px;
   background: #FFF4D6;
   box-shadow:
-    0 0 3px 1px rgba(253, 224, 141, 0.9),
-    0 0 8px 2px rgba(251, 191, 36, 0.45);
+    0 0 0.8em 0.25em rgba(253, 224, 141, 0.9),
+    0 0 2em 0.5em rgba(251, 191, 36, 0.45);
   animation-name: navidad-calida;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
-  animation-direction: alternate;
 }
 
-.navidad-calida--movil .navidad-calida-bulb {
-  width: 3px;
-  height: 3px;
-  margin-left: -1.5px;
-}
-
+/* Intermitente: prendida, se apaga de golpe y vuelve a prender */
 @keyframes navidad-calida {
-  from { opacity: 0.55; }
-  to   { opacity: 1; }
+  0%, 46%   { opacity: 1; }
+  50%, 88%  { opacity: 0.12; box-shadow: none; }
+  92%, 100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
