@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import faqData from '../../features/home/data/faqData.js';
 import raulitoIcon from '../../assets/images/raulito-icono.webp';
 
@@ -52,9 +53,27 @@ export default function FaqChatWidget() {
                 <p className="font-semibold text-sm mb-1" style={{ color: 'var(--app-text)' }}>
                   {selectedFaq.question}
                 </p>
-                <p className="text-sm mb-3" style={{ color: 'var(--app-text-muted)' }}>
-                  {selectedFaq.answer}
-                </p>
+                {/* La respuesta puede ser un texto o una lista de puntos */}
+                {Array.isArray(selectedFaq.answer) ? (
+                  <ul className="text-sm mb-3 space-y-2 list-disc pl-4" style={{ color: 'var(--app-text-muted)' }}>
+                    {selectedFaq.answer.map((linea) => (
+                      <li key={linea}>{linea}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm mb-3" style={{ color: 'var(--app-text-muted)' }}>
+                    {selectedFaq.answer}
+                  </p>
+                )}
+                {selectedFaq.link && (
+                  <Link
+                    to={selectedFaq.link.to}
+                    onClick={toggleOpen}
+                    className="mb-3 block w-full rounded-lg bg-primary-500 px-3 py-2 text-center text-sm font-semibold text-gray-900 transition-colors hover:bg-primary-400"
+                  >
+                    {selectedFaq.link.label}
+                  </Link>
+                )}
                 <button
                   onClick={() => setSelectedFaq(null)}
                   className="text-sm font-medium text-primary hover:underline"

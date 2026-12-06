@@ -17,7 +17,18 @@ const faqData = [
   },
   {
     question: '¿Cuánto sale el gas?',
-    answer: 'El precio varía, así que te lo confirmamos directo por WhatsApp o teléfono. Trabajamos únicamente con la marca YPF. Los envases tienen que cumplir algunos requisitos (válvula argentina en las de 10 kg; color blanco o gris y vencimiento del año en curso o posterior en las de 15 y 45 kg; además, parche redondo soldado y sello de YPF en los tubos de 45 kg). Podés ver el detalle en la sección Gas YPF o mandarnos una foto del envase por WhatsApp para verificarlo.',
+    answer: 'El precio varía, así que te lo confirmamos directo por WhatsApp o teléfono. Trabajamos únicamente con gas YPF.',
+    link: { to: '/gas', label: 'Ver la sección Gas YPF' },
+  },
+  {
+    question: '¿Qué requisitos tiene que cumplir mi garrafa o tubo de gas?',
+    answer: [
+      'Garrafa de 10 kg: puede ser de cualquier color, pero la válvula tiene que ser argentina. No recibimos garrafas de otro origen (por ejemplo, bolivianas) porque su válvula es distinta.',
+      'Garrafa de 15 kg: blanca o gris, con vencimiento del año en curso o posterior, sin excepción.',
+      'Tubo de 45 kg: blanco o gris, con vencimiento del año en curso o posterior, parche redondo soldado y sello regulatorio de YPF.',
+      'Antes de pedir, mandanos una foto del envase por WhatsApp y te confirmamos si cumple.',
+    ],
+    link: { to: '/gas', label: 'Ver requisitos completos' },
   },
   {
     question: '¿Tienen tal producto disponible?',
