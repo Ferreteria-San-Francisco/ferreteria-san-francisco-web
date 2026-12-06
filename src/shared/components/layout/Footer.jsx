@@ -1,9 +1,10 @@
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { WHATSAPP_LOCAL, whatsappUrl } from '../../config/contacto.js';
 
 const REDES = [
   { nombre: 'Facebook', href: 'https://www.facebook.com/FerreteriaSanFranciscospc/', Icono: FaFacebookF },
   { nombre: 'Instagram', href: 'https://www.instagram.com/sanfrancisco.spc/', Icono: FaInstagram },
-  { nombre: 'WhatsApp', href: 'https://wa.me/3814052439', Icono: FaWhatsapp },
+  { nombre: 'WhatsApp', href: whatsappUrl(WHATSAPP_LOCAL), Icono: FaWhatsapp },
 ];
 
 const Footer = ({ navidad = false }) => {

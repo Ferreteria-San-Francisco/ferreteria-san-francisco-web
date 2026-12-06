@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-const WHATSAPP_NUMBER = '5491131509571';
+import { WHATSAPP_PERSONAL as WHATSAPP_NUMBER } from '../../../shared/config/contacto.js';
 
 export default function ProductCard({ product }) {
 

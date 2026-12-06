@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import faqData from '../../features/home/data/faqData.js';
-import raulitoIcon from '../../assets/images/Raulito.png';
+import raulitoIcon from '../../assets/images/raulito-icono.webp';
 
-const WHATSAPP_NUMBER = '5491131509571';
+import { WHATSAPP_PERSONAL as WHATSAPP_NUMBER } from '../config/contacto.js';
 const whatsappMessage = 'Hola! Tengo una consulta: ';
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
@@ -83,17 +83,25 @@ export default function FaqChatWidget() {
       <button
         onClick={toggleOpen}
         aria-label={isOpen ? 'Cerrar chat con Raulito' : 'Hablar con Raulito'}
-        className={`rounded-full flex items-center justify-center overflow-hidden transition-all duration-150 hover:scale-105 hover:-translate-y-0.5 active:scale-95 active:translate-y-0 ${isOpen ? 'w-12 h-12' : 'w-20 h-20'}`}
-        style={{
-          backgroundColor: isOpen ? 'var(--color-primary-dark)' : 'var(--app-surface)',
-          border: isOpen ? 'none' : '1px solid var(--app-border)',
-          boxShadow: '0 10px 20px -4px rgba(0,0,0,0.35), 0 4px 8px -2px rgba(0,0,0,0.25), 0 2px 0 0 rgba(0,0,0,0.15) inset',
-        }}
+        className={`rounded-full flex items-center justify-center transition-all duration-150 hover:scale-105 hover:-translate-y-0.5 active:scale-95 active:translate-y-0 ${isOpen ? 'w-12 h-12' : 'w-20 h-20'}`}
+        // Cerrado: sólo el ícono de Raulito flotando, sin círculo de fondo ni borde.
+        style={
+          isOpen
+            ? {
+                backgroundColor: 'var(--color-primary-dark)',
+                boxShadow: '0 10px 20px -4px rgba(0,0,0,0.35), 0 4px 8px -2px rgba(0,0,0,0.25)',
+              }
+            : { backgroundColor: 'transparent' }
+        }
       >
         {isOpen ? (
           <span className="text-lg text-white">✕</span>
         ) : (
-          <img src={raulitoIcon} alt="Hablar con Raulito" className="w-full h-full object-cover rounded-full" />
+          <img
+            src={raulitoIcon}
+            alt="Hablar con Raulito"
+            className="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]"
+          />
         )}
       </button>
     </div>
