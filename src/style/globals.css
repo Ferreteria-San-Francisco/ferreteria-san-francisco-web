@@ -423,44 +423,69 @@ html.navidad footer {
   ) 6;
 }
 
-/* Nieve */
-.snowfall {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 40;
-}
+/* Modo oscuro: tira de lucecitas cálidas colgando en guirnaldas largas.
+   En modo claro se muestra la guirnalda de colores y viceversa. */
+html.dark .navidad-lights { display: none; }
+html:not(.dark) .navidad-calida { display: none; }
 
-.snowflake {
+.navidad-calida {
   position: absolute;
-  top: -2rem;
-  /* Modo claro: celeste con contorno azul para que se vean sobre fondo blanco */
-  color: #BFDBFE;
-  text-shadow:
-    0 0 1px #3B82F6,
-    0 0 2px #2563EB,
-    0 0 6px rgba(59, 130, 246, 0.55);
-  animation-name: navidad-snow;
-  animation-timing-function: linear;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 30px;
+  margin-top: -2px;
+  pointer-events: none;
+}
+
+.navidad-calida--movil {
+  height: 22px;
+}
+
+.navidad-calida-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.navidad-calida-wire path {
+  fill: none;
+  stroke: #3F3F46;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.navidad-calida-bulb {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -1px 0 0 -2px;
+  border-radius: 9999px;
+  background: #FFF4D6;
+  box-shadow:
+    0 0 3px 1px rgba(253, 224, 141, 0.9),
+    0 0 8px 2px rgba(251, 191, 36, 0.45);
+  animation-name: navidad-calida;
+  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  will-change: transform;
+  animation-direction: alternate;
 }
 
-/* Modo oscuro: copos blancos */
-html.dark .snowflake {
-  color: #ffffff;
-  text-shadow: 0 0 3px rgba(148, 163, 184, 0.9);
+.navidad-calida--movil .navidad-calida-bulb {
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
 }
 
-@keyframes navidad-snow {
-  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50%  { transform: translate3d(var(--drift), 55vh, 0) rotate(180deg); }
-  100% { transform: translate3d(0, 110vh, 0) rotate(360deg); }
+@keyframes navidad-calida {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowfall { display: none; }
+  .navidad-calida-bulb { animation: none; opacity: 1; }
   .navidad-bulb { animation: none; opacity: 1; }
   .navidad-sparkle { animation: none; }
   .navidad-dot { animation: none; opacity: 0.8; }
