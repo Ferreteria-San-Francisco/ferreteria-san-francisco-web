@@ -17,7 +17,7 @@ const faqData = [
   },
   {
     question: '¿Cuánto sale el gas?',
-    answer: 'El precio varía, así que te lo confirmamos directo por WhatsApp o teléfono. Trabajamos únicamente con la marca YPF. Para cambiar el tubo o cilindro de 45 kg, tiene que estar habilitado a partir del año en curso o posterior, con parche redondo soldado y sello de YPF.',
+    answer: 'El precio varía, así que te lo confirmamos directo por WhatsApp o teléfono. Trabajamos únicamente con la marca YPF. Los envases tienen que cumplir algunos requisitos (válvula argentina en las de 10 kg; color blanco o gris y vencimiento del año en curso o posterior en las de 15 y 45 kg; además, parche redondo soldado y sello de YPF en los tubos de 45 kg). Podés ver el detalle en la sección Gas YPF o mandarnos una foto del envase por WhatsApp para verificarlo.',
   },
   {
     question: '¿Tienen tal producto disponible?',

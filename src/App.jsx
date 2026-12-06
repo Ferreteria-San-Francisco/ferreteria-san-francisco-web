@@ -10,6 +10,7 @@ const MarcasPage = lazy(() => import('./features/brands/pages/MarcasPage'));
 const BrandDetailPage = lazy(() => import('./features/brands/pages/BrandDetailPage'));
 const ProductsPage = lazy(() => import('./features/products/pages/ProductsPage'));
 const ProductDetailPage = lazy(() => import('./features/products/pages/ProductDetailPage'));
+const GasPage = lazy(() => import('./features/gas/pages/GasPage'));
 const PromotionsPage = lazy(() => import('./features/promotions/pages/PromotionsPage'));
 const NotFoundPage = lazy(() => import("./features/not-found/pages/NotFoundPage"));
 
@@ -27,6 +28,7 @@ function App() {
             <Route path="/marcas/:id" element={<BrandDetailPage />} />
             <Route path="/productos" element={<ProductsPage />} />
             <Route path="/productos/:id" element={<ProductDetailPage />} />
+            <Route path="/gas" element={<GasPage />} />
             <Route path="/promociones" element={<PromotionsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function ServicesSection() {
   return (
     <section className="mb-16">
@@ -29,6 +31,12 @@ export default function ServicesSection() {
           <p className="text-gray-600">
             Llevamos tus garrafas de gas hasta tu casa u obra en menos de 48 horas.
           </p>
+          <Link
+            to="/gas"
+            className="mt-4 inline-block font-semibold text-primary underline underline-offset-4 hover:text-primary-dark pointer-events-auto"
+          >
+            Ver requisitos de los envases
+          </Link>
         </div>
 
 
