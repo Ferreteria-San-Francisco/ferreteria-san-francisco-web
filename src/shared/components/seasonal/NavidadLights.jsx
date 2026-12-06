@@ -52,7 +52,9 @@ const GUIRNALDA_MOVIL = armarGuirnalda(BULBS_MOVIL);
 // Modo oscuro: tira de lucecitas cálidas (blanco tibio) colgando en guirnaldas
 // largas, como las de un patio. El viewBox usa la misma altura en px que el
 // contenedor, así las lucecitas (en %/px) quedan justo sobre el cable.
-function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida) {
+// `tamanos`: diámetros posibles de las lamparitas en px; se reparten al azar
+// (con semilla fija) para que no queden en un patrón repetido.
+function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida, tamanos) {
   const ancho = 100 / tramos;
   const yCable = 2;
   const wirePath =
@@ -64,6 +66,10 @@ function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida) {
       return `Q${centro},${yCable + caida * 2} ${fin},${yCable}`;
     }).join(' ');
 
+  // Semilla fija: los tamaños quedan siempre iguales entre renders.
+  let s = 11;
+  const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+
   const bulbs = [];
   for (let i = 0; i < tramos; i++) {
     for (let j = 0; j < lucesPorTramo; j++) {
@@ -72,8 +78,10 @@ function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida) {
       bulbs.push({
         left: (i + t) * ancho,
         top: yCable + caida * 4 * t * (1 - t),
-        duration: 1.8 + ((n * 7) % 10) / 6, // 1.8s – 3.3s
-        delay: -((n * 5) % 11) / 3,
+        size: tamanos[Math.floor(rand() * tamanos.length)],
+        // Intermitentes a distinto ritmo para que no se apaguen todas juntas
+        duration: 2.2 + ((n * 7) % 13) / 4, // 2.2s – 5.2s
+        delay: -((n * 5) % 17) / 3,
       });
     }
   }
@@ -81,8 +89,8 @@ function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida) {
   return { wirePath, bulbs, viewBox: `0 0 100 ${alto}` };
 }
 
-const CALIDA_ESCRITORIO = armarGuirnaldaCalida(7, 11, 30, 20);
-const CALIDA_MOVIL = armarGuirnaldaCalida(3, 9, 22, 14);
+const CALIDA_ESCRITORIO = armarGuirnaldaCalida(7, 11, 30, 20, [3, 4, 5, 7]);
+const CALIDA_MOVIL = armarGuirnaldaCalida(3, 9, 22, 14, [2.5, 3, 4, 5]);
 
 // Pseudo-aleatorio con semilla fija: los destellos quedan siempre en el mismo
 // lugar (no cambian entre renders) pero sin verse en fila.
@@ -169,6 +177,7 @@ export default function NavidadLights() {
             style={{
               left: `${b.left}%`,
               top: `${b.top}px`,
+              fontSize: `${b.size}px`,
               animationDuration: `${b.duration}s`,
               animationDelay: `${b.delay}s`,
             }}
