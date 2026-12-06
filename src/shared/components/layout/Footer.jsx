@@ -1,3 +1,11 @@
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+
+const REDES = [
+  { nombre: 'Facebook', href: 'https://www.facebook.com/FerreteriaSanFranciscospc/', Icono: FaFacebookF },
+  { nombre: 'Instagram', href: 'https://www.instagram.com/sanfrancisco.spc/', Icono: FaInstagram },
+  { nombre: 'WhatsApp', href: 'https://wa.me/3814052439', Icono: FaWhatsapp },
+];
+
 const Footer = ({ navidad = false }) => {
   return (
 <footer className="py-12 mt-20 transition-colors duration-300" style={{ backgroundColor: 'var(--app-footer-bg)', color: 'var(--app-footer-text)' }}>
@@ -42,38 +50,21 @@ const Footer = ({ navidad = false }) => {
           <h4 className="text-lg font-semibold text-primary-light mb-4">
             Seguinos
           </h4>
-          <ul className="space-y-2 text-sm">
-            <li>
+          <div className="flex gap-3">
+            {REDES.map(({ nombre, href, Icono }) => (
               <a
-                href="https://www.facebook.com/FerreteriaSanFranciscospc/"
+                key={nombre}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary transition"
+                aria-label={nombre}
+                title={nombre}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-xl transition hover:bg-primary hover:text-gray-900"
               >
-                Facebook
+                <Icono aria-hidden="true" />
               </a>
-            </li>
-            <li>
-              <a
-                href="https://www.instagram.com/sanfrancisco.spc/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition"
-              >
-                Instagram
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://wa.me/3814052439"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition"
-              >
-                WhatsApp
-              </a>
-            </li>
-          </ul>
+            ))}
+          </div>
         </div>
       </div>
 
