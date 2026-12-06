@@ -33,7 +33,7 @@ export default function Hero() {
 
                     {navidad && (
                         <p className="mt-4 inline-block rounded-full bg-red-700/90 px-4 sm:px-5 py-2 text-sm sm:text-base text-white font-semibold shadow-lg">
-                            🎁 Encontrá el regalo ideal para estas fiestas
+                            🎄 En estas fiestas te seguimos atendiendo como siempre
                         </p>
                     )}
                 </div>

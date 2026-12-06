@@ -3,7 +3,6 @@ import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import FaqChatWidget from '../FaqChatWidget.jsx';
 import ScrollToTop from '../ScrollToTop.jsx';
-import Snowfall from '../seasonal/Snowfall.jsx';
 import NavidadBanner from '../seasonal/NavidadBanner.jsx';
 import NavidadLights from '../seasonal/NavidadLights.jsx';
 import { useNavidad } from '../../hooks/useNavidad.js';
@@ -24,7 +23,6 @@ export default function Layout() {
       </main>
       <Footer navidad={navidad} />
       <FaqChatWidget />
-      {navidad && <Snowfall />}
     </div>
   );
 }

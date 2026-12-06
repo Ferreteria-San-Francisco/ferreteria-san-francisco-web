@@ -49,6 +49,41 @@ function armarGuirnalda(cantidad) {
 const GUIRNALDA_ESCRITORIO = armarGuirnalda(BULBS_ESCRITORIO);
 const GUIRNALDA_MOVIL = armarGuirnalda(BULBS_MOVIL);
 
+// Modo oscuro: tira de lucecitas cálidas (blanco tibio) colgando en guirnaldas
+// largas, como las de un patio. El viewBox usa la misma altura en px que el
+// contenedor, así las lucecitas (en %/px) quedan justo sobre el cable.
+function armarGuirnaldaCalida(tramos, lucesPorTramo, alto, caida) {
+  const ancho = 100 / tramos;
+  const yCable = 2;
+  const wirePath =
+    `M0,${yCable} ` +
+    Array.from({ length: tramos }, (_, i) => {
+      const centro = (i + 0.5) * ancho;
+      const fin = (i + 1) * ancho;
+      // Punto de control al doble de la caída: la curva baja justo `caida` px.
+      return `Q${centro},${yCable + caida * 2} ${fin},${yCable}`;
+    }).join(' ');
+
+  const bulbs = [];
+  for (let i = 0; i < tramos; i++) {
+    for (let j = 0; j < lucesPorTramo; j++) {
+      const t = (j + 0.5) / lucesPorTramo;
+      const n = i * lucesPorTramo + j;
+      bulbs.push({
+        left: (i + t) * ancho,
+        top: yCable + caida * 4 * t * (1 - t),
+        duration: 1.8 + ((n * 7) % 10) / 6, // 1.8s – 3.3s
+        delay: -((n * 5) % 11) / 3,
+      });
+    }
+  }
+
+  return { wirePath, bulbs, viewBox: `0 0 100 ${alto}` };
+}
+
+const CALIDA_ESCRITORIO = armarGuirnaldaCalida(7, 11, 30, 20);
+const CALIDA_MOVIL = armarGuirnaldaCalida(3, 9, 22, 14);
+
 // Pseudo-aleatorio con semilla fija: los destellos quedan siempre en el mismo
 // lugar (no cambian entre renders) pero sin verse en fila.
 function armarDestellos(cantidad, semilla) {
@@ -78,6 +113,7 @@ export default function NavidadLights() {
   const esMovil = useEsMovil();
   const { wirePath, bulbs } = esMovil ? GUIRNALDA_MOVIL : GUIRNALDA_ESCRITORIO;
   const destellos = esMovil ? DESTELLOS_MOVIL : DESTELLOS_ESCRITORIO;
+  const calida = esMovil ? CALIDA_MOVIL : CALIDA_ESCRITORIO;
 
   return (
     <>
@@ -114,6 +150,33 @@ export default function NavidadLights() {
         )}
       </div>
 
+      {/* Modo oscuro: lucecitas cálidas en guirnaldas largas */}
+      <div
+        className={`navidad-calida${esMovil ? ' navidad-calida--movil' : ''}`}
+        aria-hidden="true"
+      >
+        <svg
+          className="navidad-calida-wire"
+          viewBox={calida.viewBox}
+          preserveAspectRatio="none"
+        >
+          <path d={calida.wirePath} />
+        </svg>
+        {calida.bulbs.map((b, i) => (
+          <span
+            key={i}
+            className="navidad-calida-bulb"
+            style={{
+              left: `${b.left}%`,
+              top: `${b.top}px`,
+              animationDuration: `${b.duration}s`,
+              animationDelay: `${b.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Modo claro: guirnalda de colores */}
       <div
         className={`navidad-lights${esMovil ? ' navidad-lights--movil' : ''}`}
         aria-hidden="true"
