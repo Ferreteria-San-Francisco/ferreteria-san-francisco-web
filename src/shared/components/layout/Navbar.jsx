@@ -11,7 +11,7 @@ export default function Navbar() {
   const { isDark, toggle } = useTheme();
 
 const linkClass = ({ isActive }) =>
-  isActive ? "text-primary font-bold" : "text-gray-2900 dark:text-gray-200 hover:text-primary";
+  isActive ? "text-primary font-bold" : "text-gray-900 dark:text-gray-200 hover:text-primary";
 
   return (
     <nav
@@ -31,7 +31,7 @@ const linkClass = ({ isActive }) =>
 
         {/* Links desktop */}
         <div className="hidden md:flex gap-6 items-center">
-          <NavLink to="/" className={linkClass}>Home</NavLink>
+          <NavLink to="/" className={linkClass}>Inicio</NavLink>
           <NavLink to="/productos" className={linkClass}>Productos</NavLink>
           <NavLink to="/nosotros" className={linkClass}>Nosotros</NavLink>
           <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
@@ -82,7 +82,7 @@ const linkClass = ({ isActive }) =>
           style={{ borderColor: "var(--app-border)" }}
         >
           <div className="flex flex-col gap-4">
-            <NavLink to="/" onClick={() => setOpen(false)} className={linkClass}>Home</NavLink>
+            <NavLink to="/" onClick={() => setOpen(false)} className={linkClass}>Inicio</NavLink>
             <NavLink to="/productos" onClick={() => setOpen(false)} className={linkClass}>Productos</NavLink>
             <NavLink to="/nosotros" onClick={() => setOpen(false)} className={linkClass}>Nosotros</NavLink>
             <NavLink to="/contacto" onClick={() => setOpen(false)} className={linkClass}>Contacto</NavLink>
