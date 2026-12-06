@@ -17,7 +17,18 @@ const faqData = [
   },
   {
     question: '¿Cuánto sale el gas?',
-    answer: 'El precio varía, así que te lo confirmamos directo por WhatsApp o teléfono. Trabajamos únicamente con la marca YPF. Para cambiar el tubo o cilindro de 45 kg, tiene que estar habilitado a partir del año en curso o posterior, con parche redondo soldado y sello de YPF.',
+    answer: 'El precio varía, así que te lo confirmamos directo por WhatsApp o teléfono. Trabajamos únicamente con gas YPF.',
+    link: { to: '/gas', label: 'Ver la sección Gas YPF' },
+  },
+  {
+    question: '¿Qué requisitos tiene que cumplir mi garrafa o tubo de gas?',
+    answer: [
+      'Garrafa de 10 kg: puede ser de cualquier color, pero la válvula tiene que ser argentina. No recibimos garrafas de otro origen (por ejemplo, bolivianas) porque su válvula es distinta.',
+      'Garrafa de 15 kg: blanca o gris, con vencimiento del año en curso o posterior, sin excepción.',
+      'Tubo de 45 kg: blanco o gris, con vencimiento del año en curso o posterior, parche redondo soldado y sello regulatorio de YPF.',
+      'Antes de pedir, mandanos una foto del envase por WhatsApp y te confirmamos si cumple.',
+    ],
+    link: { to: '/gas', label: 'Ver requisitos completos' },
   },
   {
     question: '¿Tienen tal producto disponible?',
