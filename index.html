@@ -31,26 +31,10 @@
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-E5SWT8FEK3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-E5SWT8FEK3');
-    </script>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored || (prefersDark ? 'dark' : 'light');
-          if (theme === 'dark') document.documentElement.classList.add('dark');
-          document.documentElement.style.colorScheme = theme;
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/js/analytics.js"></script>
+    <script src="/js/theme-init.js"></script>
 
     <!-- Preconectar a servidores externos para cargar más rápido -->
-    <link rel="preconnect" href="https://via.placeholder.com">
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <!-- Fin Google Analytics -->
   </head>
