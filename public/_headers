@@ -1,5 +1,6 @@
 # Cabeceras de seguridad que Cloudflare agrega a todas las respuestas.
 /*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://via.placeholder.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.google.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff

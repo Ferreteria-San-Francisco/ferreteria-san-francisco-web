@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import logo from "../../../assets/images/ferreteria-logo.png";
-import logoOscuro from "../../../assets/images/ferreteria-logo-oscuro.png";
+import logo from "../../../assets/images/ferreteria-logo.webp";
+import logoOscuro from "../../../assets/images/ferreteria-logo-oscuro.webp";
 import { useTheme } from "../../hooks/useTheme";
 import lunaDia from "../../../assets/luna-dia.svg";
 import lunaEstrella from "../../../assets/luna-estrellas.svg";

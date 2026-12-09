@@ -12,7 +12,7 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <>
-        <SEO title="Producto no encontrado" url={`/productos/${id}`} />
+        <SEO title="Producto no encontrado" url={`/productos/${id}`} noindex />
         <div className="max-w-7xl mx-auto px-4 py-16 text-center">
           <h1 className="text-2xl font-bold" style={{ color: 'var(--app-text)' }}>
             Producto no encontrado
