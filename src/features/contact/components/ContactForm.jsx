@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function ContactFormRHF() {
   const {
@@ -116,6 +117,14 @@ export default function ContactFormRHF() {
         />
         {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>}
       </div>
+
+      <p className="text-xs" style={{ color: "var(--app-text-muted)" }}>
+        Usamos tus datos sólo para responderte. Más info en la{" "}
+        <Link to="/privacidad" className="underline hover:text-primary">
+          política de privacidad
+        </Link>
+        .
+      </p>
 
       {/* Submit */}
       <div className="flex flex-col sm:flex-row sm:justify-between items-center gap-4">
