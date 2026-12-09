@@ -9,5 +9,7 @@
     // Las rutas de la app (/gas, /contacto, ...) devuelven index.html; un archivo
     // inexistente en /assets devuelve 404 de verdad.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Cloudflare arma una vista previa por cada PR con "wrangler preview"; exige este bloque.
+  "previews": {}
 }
