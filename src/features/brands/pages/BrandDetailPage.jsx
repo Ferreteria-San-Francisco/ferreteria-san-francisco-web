@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { marcas } from '../../../shared/data/marcas';
 import { products } from '../../../shared/data/products';
 import ProductCard from '../../products/components/ProductCard';
+import SEO from '../../../shared/components/SEO';
 
 const PRODUCTS_PER_PAGE = 9;
 
@@ -26,6 +27,7 @@ export default function BrandDetailPage() {
   if (!brand) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-12">
+        <SEO title="Marca no encontrada" url={`/marcas/${id}`} noindex />
         <h1 className="text-2xl font-bold text-gray-800">Marca no encontrada</h1>
         <p className="text-gray-600 mt-2">
           No existe ninguna marca con ID <code className="bg-gray-100 px-1 rounded">{id}</code>.
@@ -42,6 +44,11 @@ export default function BrandDetailPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
+      <SEO
+        title={brand.name}
+        description={`Productos ${brand.name} en Ferretería San Francisco, San Pedro de Colalao, Tucumán.`}
+        url={`/marcas/${brand.id}`}
+      />
 
       <div className="text-center mb-10">
         <div className="inline-block w-24 h-24 rounded-full bg-gray-200 items-center justify-center mb-4">

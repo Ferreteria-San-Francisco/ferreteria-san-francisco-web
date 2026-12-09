@@ -9,7 +9,8 @@ export default function SEO({
   description = DEFAULT_DESCRIPTION,
   image = '/og-image.jpg',
   url = '',
-  type = 'website'
+  type = 'website',
+  noindex = false
 }) {
   const fullTitle = title ? `${title} | ${DEFAULT_TITLE}` : DEFAULT_TITLE;
   const fullUrl = `${SITE_URL}${url}`;
@@ -19,7 +20,8 @@ export default function SEO({
       {/* Meta tags básicos */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={fullUrl} />
+      {/* Páginas de error: que Google no las indexe */}
+      {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={fullUrl} />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />

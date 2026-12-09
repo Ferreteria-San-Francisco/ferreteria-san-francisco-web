@@ -7,6 +7,7 @@ export default function NotFoundPage() {
       <SEO
         title="Página no encontrada"
         description="La página que buscás no existe."
+        noindex
       />
 
       <section className="min-h-[70vh] flex items-center justify-center px-4">
