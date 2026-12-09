@@ -4,4 +4,4 @@ function gtag() {
   window.dataLayer.push(arguments);
 }
 gtag('js', new Date());
-gtag('config', 'G-E5SWT8FEK3');
+gtag('config', 'G-2934BWTN8Q');
