@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { WHATSAPP_LOCAL, whatsappUrl } from '../../config/contacto.js';
 
@@ -81,6 +82,10 @@ const Footer = ({ navidad = false }) => {
         </div>
 
         <div className="mt-2">
+          <Link to="/privacidad" className="underline hover:text-primary transition">
+            Política de privacidad
+          </Link>
+          {" · "}
           Iconos de{" "}
           <a
             href="https://www.flaticon.es/"
