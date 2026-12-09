@@ -3,6 +3,7 @@ import GoogleMap from "../components/GoogleMap.jsx";
 import ContactInfo from "../components/ContactInfo.jsx";
 import ContactForm from "../components/ContactForm.jsx";
 import SEO from '../../../shared/components/SEO';
+import HorariosFiestas from '../../../shared/components/seasonal/HorariosFiestas.jsx';
 
 export default function ContactPage() {
   return (
@@ -18,6 +19,7 @@ export default function ContactPage() {
         <div className="w-12 h-1 bg-primary mb-4 rounded-full mx-auto" />
 
         <div className="space-y-12">
+          <HorariosFiestas />
           <ContactForm />
         </div>
 
