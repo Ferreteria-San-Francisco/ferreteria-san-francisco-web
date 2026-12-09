@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ferreteriasanfrancisco.com/sitemap.xml
+Sitemap: https://www.ferreteriasanfrancisco.com.ar/sitemap.xml

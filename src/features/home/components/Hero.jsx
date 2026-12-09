@@ -25,7 +25,7 @@ export default function Hero() {
 
                 <div className="relative min-h-96 flex flex-col justify-center items-center px-4 py-10">
                     <p className="text-2xl sm:text-3xl mb-3 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
-                        {navidad ? '🎄 ¡Felices Fiestas! Bienvenido a' : 'Bienvenido a'}
+                        Todo para tu casa, tu obra y tu campo
                     </p>
 
                     <h1 className="text-4xl sm:text-5xl font-bold text-primary-light drop-shadow-[0_3px_8px_rgba(0,0,0,0.95)]">
@@ -33,7 +33,7 @@ export default function Hero() {
                     </h1>
 
                     <p className="mt-4 max-w-xl text-white text-base sm:text-lg drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                        Todo en ferretería, herramientas, gas y asesoramiento técnico en un solo lugar.
+                        Ferretería, herramientas, gas YPF y asesoramiento técnico en un solo lugar.
                     </p>
 
                     <div className="mt-6 flex flex-col sm:flex-row gap-3 pointer-events-auto">
