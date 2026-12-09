@@ -44,7 +44,7 @@ Sitio web institucional y catálogo de productos para Ferretería San Francisco.
 |----------|-----|
 | Formspree | Envío de formulario de contacto |
 | Google Analytics | Analíticas |
-| Vercel | Hosting |
+| Cloudflare Workers | Hosting y DNS |
 
 ---
 
@@ -204,14 +204,12 @@ Configurado en `index.html`. Cambiar el Measurement ID:
 
 ## Deploy
 
-El proyecto está configurado para deploy en **Vercel**:
+El sitio se publica en **Cloudflare Workers** como sitio estático (configuración en `wrangler.jsonc`):
 
-1. Conectar repositorio en Vercel
-2. Framework Preset: Vite
-3. Build Command: `npm run build`
-4. Output Directory: `dist`
-
-El deploy es automático en cada push a `main`.
+- Cloudflare ejecuta `npm run build` y sube la carpeta `dist` con `npx wrangler deploy`.
+- El deploy es automático en cada push a `main`; cada PR genera una vista previa.
+- Los dominios `www.ferreteriasanfrancisco.com.ar` y `ferreteriasanfrancisco.com.ar` se conectan desde `routes` en `wrangler.jsonc`. La redirección sin `www` → con `www` es una Redirect Rule del dominio en Cloudflare.
+- Las cabeceras de seguridad (CSP y demás) están en `public/_headers`.
 
 ---
 
