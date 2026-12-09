@@ -18,7 +18,7 @@ export default function ContactFormRHF() {
       const formData = new FormData();
       Object.entries(data).forEach(([key, value]) => formData.append(key, value));
 
-      const response = await fetch("https://formspree.io/f/xdkqrpro", {
+      const response = await fetch("https://formspree.io/f/xnpvjqnd", {
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
