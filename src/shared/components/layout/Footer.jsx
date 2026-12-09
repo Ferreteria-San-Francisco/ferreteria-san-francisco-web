@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { WHATSAPP_LOCAL, whatsappUrl } from '../../config/contacto.js';
 
 const REDES = [
-  { nombre: 'Facebook', href: 'https://www.facebook.com/FerreteriaSanFranciscospc/', Icono: FaFacebookF },
+  // Facebook quitado hasta recuperar la administración de la página (fue hackeada).
   { nombre: 'Instagram', href: 'https://www.instagram.com/sanfrancisco.spc/', Icono: FaInstagram },
   { nombre: 'WhatsApp', href: whatsappUrl(WHATSAPP_LOCAL), Icono: FaWhatsapp },
 ];
