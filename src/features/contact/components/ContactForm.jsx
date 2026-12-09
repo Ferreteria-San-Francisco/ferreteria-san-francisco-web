@@ -42,10 +42,19 @@ export default function ContactFormRHF() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
+      noValidate
       className="space-y-6 p-8 rounded-xl shadow-sm"
       style={{ backgroundColor: 'var(--app-surface)', border: '1px solid var(--app-border)' }}
     >
-      <input type="text" name="_gotcha" className="hidden" />
+      {/* Trampa anti-spam: invisible para personas; si un bot la completa, Formspree descarta el envío */}
+      <input
+        type="text"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        {...register("_gotcha")}
+      />
 
       {/* Nombre */}
       <div>
@@ -54,7 +63,10 @@ export default function ContactFormRHF() {
           className="w-full border rounded-md p-2 transition-colors"
           style={inputStyle}
           placeholder="Tu nombre"
-          {...register("name", { required: "Ingresá tu nombre" })}
+          {...register("name", {
+            required: "Ingresá tu nombre",
+            maxLength: { value: 100, message: "Máximo 100 caracteres" },
+          })}
         />
         {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
       </div>
@@ -66,8 +78,10 @@ export default function ContactFormRHF() {
           className="w-full border rounded-md p-2 transition-colors"
           style={inputStyle}
           placeholder="ejemplo@correo.com"
+          type="email"
           {...register("email", {
             required: "Ingresá un email",
+            maxLength: { value: 254, message: "Email demasiado largo" },
             pattern: { value: /^[^@\s]+@[^@\s]+\.[^@\s]+$/, message: "Email inválido" },
           })}
         />
@@ -81,8 +95,10 @@ export default function ContactFormRHF() {
           className="w-full border rounded-md p-2 transition-colors"
           style={inputStyle}
           placeholder="Opcional"
-          {...register("phone")}
+          type="tel"
+          {...register("phone", { maxLength: { value: 30, message: "Máximo 30 caracteres" } })}
         />
+        {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>}
       </div>
 
       {/* Mensaje */}
@@ -93,7 +109,10 @@ export default function ContactFormRHF() {
           style={inputStyle}
           rows={5}
           placeholder="Contanos tu consulta"
-          {...register("message", { required: "Debe haber un mensaje" })}
+          {...register("message", {
+            required: "Debe haber un mensaje",
+            maxLength: { value: 3000, message: "Máximo 3000 caracteres" },
+          })}
         />
         {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>}
       </div>
