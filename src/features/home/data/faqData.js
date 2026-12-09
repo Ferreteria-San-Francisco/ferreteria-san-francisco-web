@@ -1,3 +1,21 @@
+import { diasVigentes, fechaLarga } from '../../../shared/config/horariosEspeciales.js';
+
+const HORARIO_HABITUAL = 'Lunes a sábados de 8:00 - 13:00 hs y 17:00 - 21:00 hs. Domingos de 8:30 - 13:00 hs.';
+
+// Durante las fiestas suma los días con horario especial; después vuelve al texto de siempre.
+function respuestaHorarios() {
+  const especiales = diasVigentes();
+  if (especiales.length === 0) return HORARIO_HABITUAL;
+  return [
+    HORARIO_HABITUAL,
+    ...especiales.map((d) => {
+      const fecha = fechaLarga(d.fecha);
+      const dia = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+      return `${dia} (${d.nombre}): ${d.cerrado ? 'cerrado todo el día' : d.horario.toLowerCase()}.`;
+    }),
+  ];
+}
+
 const faqData = [
   {
     question: '¿Hacen envíos a domicilio?',
@@ -5,7 +23,7 @@ const faqData = [
   },
   {
     question: '¿Cuáles son los horarios de atención?',
-    answer: 'Lunes a sábados de 8:00 - 13:00 hs y 17:00 - 21:00 hs. Domingos de 8:30 - 13:00 hs.',
+    answer: respuestaHorarios(),
   },
   {
     question: '¿Puedo pedir presupuesto?',

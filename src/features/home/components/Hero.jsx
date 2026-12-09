@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import HeroImg from '../../../assets/images/hero-ferreteria.jpg';
 import { isNavidad } from '../../../shared/config/seasonal.js';
+import { diasVigentes } from '../../../shared/config/horariosEspeciales.js';
 
 import { WHATSAPP_PERSONAL as WHATSAPP_NUMBER } from '../../../shared/config/contacto.js';
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -9,6 +10,7 @@ const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
 
 export default function Hero() {
     const navidad = isNavidad();
+    const hayHorariosEspeciales = diasVigentes().length > 0;
 
     return (
         <section className="mb-16 text-center">
@@ -55,7 +57,9 @@ export default function Hero() {
 
                     {navidad && (
                         <p className="mt-5 text-sm sm:text-base text-white/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                            🎄 En estas fiestas te seguimos atendiendo como siempre
+                            {hayHorariosEspeciales
+                                ? '🎄 Mirá abajo nuestros horarios especiales de las fiestas'
+                                : '🎄 ¡Felices fiestas!'}
                         </p>
                     )}
                 </div>
