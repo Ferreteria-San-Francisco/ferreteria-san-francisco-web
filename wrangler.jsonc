@@ -2,7 +2,7 @@
 // Cloudflare ejecuta "npm run build" y sube la carpeta dist.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ferreteria-san-francisco",
+  "name": "ferreteria-san-francisco-web",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
