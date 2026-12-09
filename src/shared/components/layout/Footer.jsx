@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { WHATSAPP_LOCAL, whatsappUrl } from '../../config/contacto.js';
+import { FaInstagram, FaWhatsapp, FaStar } from 'react-icons/fa';
+import { WHATSAPP_LOCAL, GOOGLE_RESENAS, whatsappUrl } from '../../config/contacto.js';
 
 const REDES = [
   // Facebook quitado hasta recuperar la administración de la página (fue hackeada).
@@ -67,6 +67,16 @@ const Footer = ({ navidad = false }) => {
               </a>
             ))}
           </div>
+
+          <a
+            href={GOOGLE_RESENAS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-gray-900 transition hover:brightness-110"
+          >
+            <FaStar aria-hidden="true" />
+            Dejanos tu opinión en Google
+          </a>
         </div>
       </div>
 
