@@ -6,8 +6,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // Las rutas de la app (/gas, /contacto, ...) devuelven index.html; un archivo
-    // inexistente en /assets devuelve 404 de verdad.
+    // Las rutas de la app (/gas, /contacto, ...) devuelven index.html. Si una pestaña vieja
+    // pide un archivo que ya no existe, main.jsx recarga la página (vite:preloadError).
     "not_found_handling": "single-page-application"
   },
   // Cloudflare arma una vista previa por cada PR con "wrangler preview"; exige este bloque.
