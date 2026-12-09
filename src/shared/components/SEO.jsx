@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 
 const DEFAULT_TITLE = 'Ferretería San Francisco';
-const DEFAULT_DESCRIPTION = 'Tu ferretería de confianza en San Francisco. Herramientas, materiales de construcción, pinturas y más.';
-const SITE_URL = 'https://ferreteriasanfrancisco.com'; // Cambiar por URL real
+const DEFAULT_DESCRIPTION = 'Tu ferretería de confianza en San Pedro de Colalao, Tucumán. Herramientas, electricidad, sanitarios, construcción, gas YPF y más.';
+const SITE_URL = 'https://www.ferreteriasanfrancisco.com.ar';
 
 export default function SEO({
   title,
