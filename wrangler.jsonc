@@ -4,6 +4,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ferreteria-san-francisco-web",
   "compatibility_date": "2026-12-01",
+  // Dominios propios: Cloudflare los conecta al Worker en cada deploy.
+  "routes": [
+    { "pattern": "www.ferreteriasanfrancisco.com.ar", "custom_domain": true },
+    { "pattern": "ferreteriasanfrancisco.com.ar", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     // Las rutas de la app (/gas, /contacto, ...) devuelven index.html. Si una pestaña vieja
