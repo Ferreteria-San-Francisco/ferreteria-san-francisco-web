@@ -6,13 +6,13 @@ import {
 import {
   Brindis,
   FuegosArtificiales,
-  EstrellaDeBelen,
+  NinoEnElPesebre,
   Pesebre,
 } from './IlustracionesFiestas.jsx';
 
 const DIBUJOS = {
   pesebre: Pesebre,
-  estrella: EstrellaDeBelen,
+  nino: NinoEnElPesebre,
   brindis: Brindis,
   fuegos: FuegosArtificiales,
 };

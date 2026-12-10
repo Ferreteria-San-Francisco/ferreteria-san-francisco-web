@@ -28,7 +28,7 @@ export const HORARIOS_FIESTAS = {
       nombre: 'Navidad',
       grupo: 'navidad',
       cerrado: true,
-      dibujo: 'estrella',
+      dibujo: 'nino',
       mensaje: '¡Feliz Navidad! Nos tomamos el día para estar en familia.',
     },
     {
