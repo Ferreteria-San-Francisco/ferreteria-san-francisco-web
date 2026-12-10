@@ -6,13 +6,13 @@ import {
 import {
   Brindis,
   FuegosArtificiales,
-  NinoEnLaCuna,
+  EstrellaDeBelen,
   Pesebre,
 } from './IlustracionesFiestas.jsx';
 
 const DIBUJOS = {
   pesebre: Pesebre,
-  nino: NinoEnLaCuna,
+  estrella: EstrellaDeBelen,
   brindis: Brindis,
   fuegos: FuegosArtificiales,
 };
@@ -21,13 +21,13 @@ function DiaEspecial({ dia }) {
   const Dibujo = DIBUJOS[dia.dibujo];
   return (
     <li
-      className="flex items-start gap-4 rounded-lg p-4"
+      className="flex flex-col-reverse items-center gap-3 rounded-lg p-4 text-center sm:flex-row sm:items-start sm:gap-4 sm:text-left"
       style={{
         backgroundColor: 'var(--app-bg)',
         border: '1px solid var(--app-border)',
       }}
     >
-      <div className="min-w-0 flex-1">
+      <div className="w-full min-w-0 flex-1">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">
           {dia.nombre}
         </p>
