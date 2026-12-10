@@ -53,28 +53,38 @@ export function Pesebre({ className = '' }) {
   );
 }
 
-/** El niño recién nacido en la cuna de paja, con la luz del nacimiento. */
-export function NinoEnLaCuna({ className = '' }) {
+/** La estrella de Belén brillando sobre el pueblo, la noche del nacimiento. */
+export function EstrellaDeBelen({ className = '' }) {
   return (
     <svg {...base} className={className}>
-      {/* Luz que irradia sobre el niño */}
-      <g className="text-primary">
-        {estallido(32, 32, 17, 24, 9, Math.PI * 1.1, Math.PI * 1.9)}
-      </g>
-      {/* Niño envuelto en pañales */}
-      <circle cx="19" cy="31.5" r="5.5" />
-      <path d="M16.5 32q1 1 2 0M20 32q1 1 2 0" strokeWidth="1.5" />
-      <path d="M24.5 26H41a5.5 5.5 0 0 1 0 11H24.5" />
-      <path d="M31 26c1.2 3.5 1.2 7.5 0 11M37 26c1.2 3.5 1.2 7.5 0 11" />
-      {/* Paja asomando */}
+      {/* Estrella de cuatro puntas, con la de abajo más larga señalando el lugar */}
       <path
-        d="M15 39l-2-3.5M19 39l-1-3.5M45 39l1.5-3.5M49 39l2-3.5"
+        d="M32 3l2.6 11.4L46 17l-11.4 2.6L32 40l-2.6-20.4L18 17l11.4-2.6z"
+        fill="currentColor"
         className="text-primary"
+        strokeWidth="1.5"
       />
-      {/* Cuna (pesebre de madera) */}
-      <path d="M11 39h42l-5 9H16z" />
-      <path d="M14 46l9 12M23 46l-9 12M41 46l9 12M50 46l-9 12" />
-      <path d="M8 58h48" />
+      <g className="text-primary" strokeWidth="1.5">
+        {estallido(32, 17, 5.5, 9.5, 4, Math.PI / 4, (Math.PI * 7) / 4)}
+      </g>
+      {/* Estrellitas del cielo */}
+      <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
+      <circle cx="54" cy="7" r="1" fill="currentColor" stroke="none" />
+      <circle cx="50" cy="30" r="1" fill="currentColor" stroke="none" />
+      <circle cx="13" cy="30" r="1" fill="currentColor" stroke="none" />
+      {/* Pueblo de Belén */}
+      <path d="M5 58V49l6-5 6 5v9" />
+      <path d="M17 58V50a5 5 0 0 1 10 0v8" />
+      <path d="M38 58V48a5 5 0 0 1 10 0v10" />
+      <path d="M48 58V51l5.5-4.5L59 51v7" />
+      <path d="M3 58h58" />
+      {/* Ventanas encendidas */}
+      <g fill="currentColor" stroke="none" className="text-primary">
+        <rect x="9.5" y="51" width="3" height="3" rx=".5" />
+        <rect x="20.5" y="51" width="3" height="3" rx=".5" />
+        <rect x="41.5" y="50" width="3" height="3" rx=".5" />
+        <rect x="52" y="52" width="3" height="3" rx=".5" />
+      </g>
     </svg>
   );
 }
