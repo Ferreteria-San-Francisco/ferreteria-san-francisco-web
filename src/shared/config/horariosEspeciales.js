@@ -9,10 +9,16 @@
  */
 export const HORARIOS_FIESTAS = {
   titulo: 'Horarios de las fiestas',
+  /** Bloques en que se agrupan los días (cada día dice a cuál pertenece). */
+  grupos: [
+    { id: 'navidad', titulo: 'Navidad', emoji: '🎄' },
+    { id: 'anio-nuevo', titulo: 'Año Nuevo', emoji: '🥂' },
+  ],
   dias: [
     {
       fecha: '2026-12-24',
       nombre: 'Nochebuena',
+      grupo: 'navidad',
       horario: 'Solo por la mañana · 8:00 a 13:00 hs',
       dibujo: 'pesebre',
       mensaje: 'Que la paz del pesebre llegue a cada hogar.',
@@ -20,13 +26,15 @@ export const HORARIOS_FIESTAS = {
     {
       fecha: '2026-12-25',
       nombre: 'Navidad',
+      grupo: 'navidad',
       cerrado: true,
-      dibujo: 'pesebre',
+      dibujo: 'nino',
       mensaje: '¡Feliz Navidad! Nos tomamos el día para estar en familia.',
     },
     {
       fecha: '2026-12-31',
       nombre: 'Fin de año',
+      grupo: 'anio-nuevo',
       horario: 'Solo por la mañana · 8:00 a 13:00 hs',
       dibujo: 'brindis',
       mensaje: 'Brindamos por todo lo que construimos juntos este año.',
@@ -34,6 +42,7 @@ export const HORARIOS_FIESTAS = {
     {
       fecha: '2027-01-01',
       nombre: 'Año Nuevo',
+      grupo: 'anio-nuevo',
       cerrado: true,
       dibujo: 'fuegos',
       mensaje: '¡Feliz 2027! Que venga cargado de proyectos.',

@@ -10,7 +10,8 @@ const MOVIL_QUERY = '(max-width: 640px)';
 
 function useEsMovil() {
   const [esMovil, setEsMovil] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia?.(MOVIL_QUERY).matches
+    () =>
+      typeof window !== 'undefined' && window.matchMedia?.(MOVIL_QUERY).matches
   );
 
   useEffect(() => {
