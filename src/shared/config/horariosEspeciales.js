@@ -10,10 +10,34 @@
 export const HORARIOS_FIESTAS = {
   titulo: 'Horarios de las fiestas',
   dias: [
-    { fecha: '2026-12-24', nombre: 'Nochebuena', horario: 'Solo por la mañana · 8:00 a 13:00 hs' },
-    { fecha: '2026-12-25', nombre: 'Navidad', cerrado: true },
-    { fecha: '2026-12-31', nombre: 'Fin de año', horario: 'Solo por la mañana · 8:00 a 13:00 hs' },
-    { fecha: '2027-01-01', nombre: 'Año Nuevo', cerrado: true },
+    {
+      fecha: '2026-12-24',
+      nombre: 'Nochebuena',
+      horario: 'Solo por la mañana · 8:00 a 13:00 hs',
+      dibujo: 'pesebre',
+      mensaje: 'Que la paz del pesebre llegue a cada hogar.',
+    },
+    {
+      fecha: '2026-12-25',
+      nombre: 'Navidad',
+      cerrado: true,
+      dibujo: 'pesebre',
+      mensaje: '¡Feliz Navidad! Nos tomamos el día para estar en familia.',
+    },
+    {
+      fecha: '2026-12-31',
+      nombre: 'Fin de año',
+      horario: 'Solo por la mañana · 8:00 a 13:00 hs',
+      dibujo: 'brindis',
+      mensaje: 'Brindamos por todo lo que construimos juntos este año.',
+    },
+    {
+      fecha: '2027-01-01',
+      nombre: 'Año Nuevo',
+      cerrado: true,
+      dibujo: 'fuegos',
+      mensaje: '¡Feliz 2027! Que venga cargado de proyectos.',
+    },
   ],
 };
 
