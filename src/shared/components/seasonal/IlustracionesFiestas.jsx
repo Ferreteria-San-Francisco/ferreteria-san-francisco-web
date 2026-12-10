@@ -53,38 +53,39 @@ export function Pesebre({ className = '' }) {
   );
 }
 
-/** La estrella de Belén brillando sobre el pueblo, la noche del nacimiento. */
-export function EstrellaDeBelen({ className = '' }) {
+/** El niño dormido sobre la paja del pesebre, bajo la estrella de Belén. */
+export function NinoEnElPesebre({ className = '' }) {
   return (
     <svg {...base} className={className}>
-      {/* Estrella de cuatro puntas, con la de abajo más larga señalando el lugar */}
-      <path
-        d="M32 3l2.6 11.4L46 17l-11.4 2.6L32 40l-2.6-20.4L18 17l11.4-2.6z"
-        fill="currentColor"
-        className="text-primary"
-        strokeWidth="1.5"
-      />
-      <g className="text-primary" strokeWidth="1.5">
-        {estallido(32, 17, 5.5, 9.5, 4, Math.PI / 4, (Math.PI * 7) / 4)}
+      {/* Estrella de ocho puntas y sus rayos */}
+      <g className="text-primary">
+        <path
+          d="M32 2l.8 6 2.7-1.5-1.5 2.7 6 .8-6 .8 1.5 2.7-2.7-1.5-.8 6-.8-6-2.7 1.5 1.5-2.7-6-.8 6-.8-1.5-2.7 2.7 1.5z"
+          fill="currentColor"
+          strokeWidth="1"
+        />
+        <g strokeWidth="1.2">
+          {estallido(32, 10, 10, 17, 5, Math.PI * 0.3, Math.PI * 0.7)}
+        </g>
       </g>
-      {/* Estrellitas del cielo */}
-      <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
-      <circle cx="54" cy="7" r="1" fill="currentColor" stroke="none" />
-      <circle cx="50" cy="30" r="1" fill="currentColor" stroke="none" />
-      <circle cx="13" cy="30" r="1" fill="currentColor" stroke="none" />
-      {/* Pueblo de Belén */}
-      <path d="M5 58V49l6-5 6 5v9" />
-      <path d="M17 58V50a5 5 0 0 1 10 0v8" />
-      <path d="M38 58V48a5 5 0 0 1 10 0v10" />
-      <path d="M48 58V51l5.5-4.5L59 51v7" />
-      <path d="M3 58h58" />
-      {/* Ventanas encendidas */}
-      <g fill="currentColor" stroke="none" className="text-primary">
-        <rect x="9.5" y="51" width="3" height="3" rx=".5" />
-        <rect x="20.5" y="51" width="3" height="3" rx=".5" />
-        <rect x="41.5" y="50" width="3" height="3" rx=".5" />
-        <rect x="52" y="52" width="3" height="3" rx=".5" />
+      {/* Niño con gorrito, dormido y envuelto */}
+      <circle cx="20" cy="34.5" r="5" />
+      <path d="M14.6 38A7 7 0 0 1 25.5 29" />
+      <path d="M19.6 35q1.2 1 2.4 0" strokeWidth="1.3" />
+      <path d="M24.8 30.5C31 27.6 42 28 45.4 33.4c1.6 2.6 0 6.2-3 6.6" />
+      <path d="M26.5 30c1.6 3.2 1.6 7 .4 10.5" strokeWidth="1.5" />
+      {/* Paja: puntas a los costados y borde que cuelga sobre el pesebre */}
+      <g className="text-primary">
+        <path d="M8 41l-3.5-4M10.5 40.5l-2-5M13 40l-.5-4M51 40l.5-4M53.5 40.5l2-5M56 41l3.5-4" />
+        <path
+          d="M7 41L8.25 44.5L9.5 41L10.75 43.5L12 41L13.25 45L14.5 41L15.75 44L17 41L18.25 43.5L19.5 41L20.75 45L22 41L23.25 44.5L24.5 41L25.75 43.5L27 41L28.25 44L29.5 41L30.75 45L32 41L33.25 43.5L34.5 41L35.75 44.5L37 41L38.25 44L39.5 41L40.75 45L42 41L43.25 43.5L44.5 41L45.75 44L47 41L48.25 44.5L49.5 41L50.75 43.5L52 41L53.25 45L54.5 41L55.75 44L57 41"
+          strokeWidth="1.3"
+        />
       </g>
+      {/* Pesebre de madera con patas inclinadas */}
+      <path d="M12 45h40l-3 9H15z" />
+      <path d="M14 49.5h36" strokeWidth="1.5" />
+      <path d="M9.5 41l5.5 19M54.5 41L49 60" strokeWidth="2.6" />
     </svg>
   );
 }
