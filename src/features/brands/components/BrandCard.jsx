@@ -18,12 +18,16 @@ export default function BrandCard({ brand }) {
       
       <div className="h-40 bg-gray-50 flex items-center justify-center p-6">
         <div className="relative w-full h-full flex items-center justify-center">
-          <img
-            src={brand.logo || 'https://via.placeholder.com/200x100?text=' + brand.name}
-            alt={`Logo ${brand.name}`}
-            className="max-h-20 max-w-full object-contain filter group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
-          />
+          {brand.logo ? (
+            <img
+              src={brand.logo}
+              alt={`Logo ${brand.name}`}
+              className="max-h-20 max-w-full object-contain filter group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          ) : (
+            <span className="text-3xl font-bold text-gray-400">{brand.name}</span>
+          )}
           
           
           <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
