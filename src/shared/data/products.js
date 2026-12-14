@@ -4,7 +4,7 @@ import valvulaAdmision from '../../assets/images/products/Dealer/valvula-admisio
 import accionamientoPalanca from '../../assets/images/products/Dealer/accionamiento-palanca-cromado.png';
 import conexionDesplazador35 from '../../assets/images/products/Dealer/conexion-desplazador-35mm.png';
 import conexionDesplazador55 from '../../assets/images/products/Dealer/conexion-desplazador-55mm.png';
-import conexionJuntaAdaptacion from '../../assets/images/products/Dealer/conexion-junta-adaptacion.webp';
+import conexionJuntaAdaptacion from '../../assets/images/products/Dealer/conexion-junta-adaptacion.jpg';
 import conexionFuelle from '../../assets/images/products/Dealer/conexion-fuelle.png';
 import asientoInodoro from '../../assets/images/products/Dealer/asiento-inodoro-universal-eco.png';
 
@@ -49,9 +49,9 @@ import unipoxBarras112x300 from '../../assets/images/products/Akapol/unipox-barr
 import poxiranEstuche23 from '../../assets/images/products/Akapol/poxiran-estuche-23g.webp';
 import poxiranEstuche45 from '../../assets/images/products/Akapol/poxiran-estuche-45g.webp';
 import poxiranEstuche90 from '../../assets/images/products/Akapol/poxiran-estuche-90g.png';
-import poxiranLata225 from '../../assets/images/products/Akapol/poxiran-lata-225g.webp';
-import poxiranLata450 from '../../assets/images/products/Akapol/poxiran-lata-450g.webp';
-import poxiranLata850 from '../../assets/images/products/Akapol/poxiran-lata-850g.webp';
+import poxiranLata225 from '../../assets/images/products/Akapol/poxiran-lata-225g.jpg';
+import poxiranLata450 from '../../assets/images/products/Akapol/poxiran-lata-450g.jpg';
+import poxiranLata850 from '../../assets/images/products/Akapol/poxiran-lata-850g.jpg';
 import poxiranTransp23 from '../../assets/images/products/Akapol/poxiran-transparente-23ml.png';
 import poxiranTransp50 from '../../assets/images/products/Akapol/poxiran-transparente-50ml.png';
 import poxiranTransp100 from '../../assets/images/products/Akapol/poxiran-transparente-100ml.png';
@@ -80,7 +80,7 @@ import eccole9 from '../../assets/images/products/Akapol/eccole-9g.png';
 import poxitas12 from '../../assets/images/products/Akapol/poxitas-x12.png';
 import pythonAmarillo from '../../assets/images/products/Akapol/python-amarillo.webp';
 import pythonAzul from '../../assets/images/products/Akapol/python-azul.webp';
-import pythonBlanco from '../../assets/images/products/Akapol/python-blanco.webp';
+import pythonBlanco from '../../assets/images/products/Akapol/python-blanco.jpg';
 import pythonRojo from '../../assets/images/products/Akapol/python-rojo.webp';
 import pythonVerde from '../../assets/images/products/Akapol/python-verde.webp';
 import pythonNegro from '../../assets/images/products/Akapol/python-negro.webp';
@@ -92,7 +92,7 @@ import wd40Multiuso311 from '../../assets/images/products/Akapol/wd40-multiuso-3
 import wd40Multiuso378l from '../../assets/images/products/Akapol/wd40-multiuso-378l.webp';
 import wd40Multiuso189l from '../../assets/images/products/Akapol/wd40-multiuso-189l.webp';
 import wd40Multiuso208l from '../../assets/images/products/Akapol/wd40-multiuso-208l.webp';
-import wd40Aplicador from '../../assets/images/products/Akapol/wd40-aplicador.webp';
+import wd40Aplicador from '../../assets/images/products/Akapol/wd40-aplicador.jpg';
 import wd40SpecialistSilicona from '../../assets/images/products/Akapol/wd40-specialist-silicona-226g.webp';
 import wd40SpecialistPtfe from '../../assets/images/products/Akapol/wd40-specialist-ptfe-226g.webp';
 import wd40SpecialistQuitaoxido from '../../assets/images/products/Akapol/wd40-specialist-quitaoxido-226g.webp';
