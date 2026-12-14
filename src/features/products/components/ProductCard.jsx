@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { WHATSAPP_PERSONAL as WHATSAPP_NUMBER } from '../../../shared/config/contacto.js';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, mostrarBadge = true }) {
 
 const productUrl = `${window.location.origin}/productos/${product.id}`;
 
@@ -26,7 +26,7 @@ const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1">
-          {product.featured && (
+          {mostrarBadge && product.featured && (
             <span className="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
               🔥 Destacado
             </span>
