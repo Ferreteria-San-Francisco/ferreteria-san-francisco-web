@@ -1,4 +1,4 @@
-import dealerLogo from '../../assets/images/products/Dealer/dealer-logo.jpg';
+import dealerLogo from '../../assets/images/products/Dealer/dealer-logo.webp';
 import suprabondLogo from '../../assets/images/products/Suprabond/suprabond-logo.webp';
 // Nota: el logo real de Akapol (akapol-logo.png) tiene texto blanco sobre fondo
 // transparente y no se distingue en el círculo de fondo claro de BrandDetailPage.
@@ -8,7 +8,7 @@ export const marcas = [
   {
     id: 1,
     name: 'Bosch',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Bosch',
+    logo: null,
     category: 'herramientas-electricas',
     description: 'Líder mundial en herramientas eléctricas y tecnología. Calidad alemana garantizada.',
     website: 'https://www.bosch.com.ar',
@@ -18,7 +18,7 @@ export const marcas = [
   {
     id: 2,
     name: 'Stanley',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Stanley',
+    logo: null,
     category: 'herramientas-manuales',
     description: 'Herramientas manuales profesionales con más de 175 años de experiencia.',
     website: 'https://ar.stanleytools.global',
@@ -28,7 +28,7 @@ export const marcas = [
   {
     id: 3,
     name: 'Makita',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Makita',
+    logo: null,
     category: 'herramientas-electricas',
     description: 'Herramientas eléctricas inalámbricas de alto rendimiento para profesionales.',
     website: 'https://www.makita.com.ar',
@@ -38,7 +38,7 @@ export const marcas = [
   {
     id: 4,
     name: 'Black & Decker',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Black-Decker',
+    logo: null,
     category: 'herramientas-electricas',
     description: 'Herramientas eléctricas para el hogar y bricolaje, relación calidad-precio excelente.',
     website: 'https://www.blackanddecker.com.ar',
@@ -48,7 +48,7 @@ export const marcas = [
   {
     id: 5,
     name: 'Alba',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Alba',
+    logo: null,
     category: 'pinturas',
     description: 'Pinturas de máxima calidad para interior y exterior. Líder en el mercado argentino.',
     website: 'https://www.alba.com.ar',
@@ -58,7 +58,7 @@ export const marcas = [
   {
     id: 6,
     name: 'Tersuave',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Tersuave',
+    logo: null,
     category: 'pinturas',
     description: 'Esmaltes sintéticos y productos para el pintor profesional.',
     website: 'https://www.tersuave.com.ar',
@@ -68,7 +68,7 @@ export const marcas = [
   {
     id: 7,
     name: 'Loma Negra',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Loma-Negra',
+    logo: null,
     category: 'construccion',
     description: 'Cementos y materiales para la construcción de máxima calidad.',
     website: 'https://www.lomanegra.com',
@@ -78,7 +78,7 @@ export const marcas = [
   {
     id: 8,
     name: 'Pirelli',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Pirelli',
+    logo: null,
     category: 'electricidad',
     description: 'Cables y conductores eléctricos con los más altos estándares de seguridad.',
     website: 'https://www.pirelli.com',
@@ -88,7 +88,7 @@ export const marcas = [
   {
     id: 9,
     name: 'FV',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=FV',
+    logo: null,
     category: 'plomeria',
     description: 'Griferías y accesorios de plomería de primera calidad.',
     website: 'https://www.fv.com.ar',
@@ -98,7 +98,7 @@ export const marcas = [
   {
     id: 10,
     name: 'Tigre',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Tigre',
+    logo: null,
     category: 'plomeria',
     description: 'Tuberías y conexiones para instalaciones sanitarias.',
     website: 'https://www.tigre.com.ar',
@@ -108,7 +108,7 @@ export const marcas = [
   {
     id: 11,
     name: 'DeWalt',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=DeWalt',
+    logo: null,
     category: 'herramientas-electricas',
     description: 'Herramientas eléctricas profesionales de alta gama para el usuario exigente.',
     website: 'https://www.dewalt.com.ar',
@@ -118,7 +118,7 @@ export const marcas = [
   {
     id: 12,
     name: 'Skil',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Skil',
+    logo: null,
     category: 'herramientas-electricas',
     description: 'Herramientas eléctricas confiables para trabajos de bricolaje y profesionales.',
     website: 'https://www.skil.com.ar',
@@ -128,7 +128,7 @@ export const marcas = [
   {
     id: 13,
     name: 'Tramontina',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Tramontina',
+    logo: null,
     category: 'herramientas-manuales',
     description: 'Herramientas manuales y utensilios de cocina de calidad brasileña.',
     website: 'https://www.tramontina.com.ar',
@@ -138,7 +138,7 @@ export const marcas = [
   {
     id: 14,
     name: 'Bahco',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Bahco',
+    logo: null,
     category: 'herramientas-manuales',
     description: 'Herramientas manuales suecas de alta precisión y durabilidad.',
     website: 'https://www.bahco.com.ar',
@@ -148,7 +148,7 @@ export const marcas = [
   {
     id: 15,
     name: 'San Martín',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=San-Martin',
+    logo: null,
     category: 'construccion',
     description: 'Materiales para la construcción de calidad probada.',
     website: 'https://www.sanmartin.com.ar',
@@ -158,7 +158,7 @@ export const marcas = [
   {
     id: 16,
     name: 'Cerámica San Lorenzo',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Ceramica-SL',
+    logo: null,
     category: 'construccion',
     description: 'Ladrillos y cerámicos de primera calidad para construcción.',
     website: 'https://www.sanlorenzoceramica.com.ar',
@@ -168,7 +168,7 @@ export const marcas = [
   {
     id: 17,
     name: 'Fate',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Fate',
+    logo: null,
     category: 'plomeria',
     description: 'Caños y tuberías de PVC y polietileno para instalaciones sanitarias.',
     website: 'https://www.fate.com.ar',
@@ -178,7 +178,7 @@ export const marcas = [
   {
     id: 18,
     name: 'Roca',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Roca',
+    logo: null,
     category: 'plomeria',
     description: 'Sanitarios, griferías y accesorios de baño de diseño y calidad.',
     website: 'https://www.roca.com.ar',
@@ -188,7 +188,7 @@ export const marcas = [
   {
     id: 19,
     name: 'Acindar',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Acindar',
+    logo: null,
     category: 'construccion',
     description: 'Aceros y hierros para la construcción industrial y edilicia.',
     website: 'https://www.acindar.com.ar',
@@ -198,7 +198,7 @@ export const marcas = [
   {
     id: 20,
     name: 'SICA',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=SICA',
+    logo: null,
     category: 'electricidad',
     description: 'Materiales eléctricos y dispositivos de protección de calidad.',
     website: 'https://www.sica.com.ar',
@@ -208,7 +208,7 @@ export const marcas = [
   {
     id: 21,
     name: 'Garden',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=Garden',
+    logo: null,
     category: 'jardin',
     description: 'Productos para el cuidado y mantenimiento de jardines.',
     website: 'https://www.garden.com.ar',
@@ -218,7 +218,7 @@ export const marcas = [
   {
     id: 22,
     name: '3M',
-    logo: 'https://via.placeholder.com/150x80/3b82f6/ffffff?text=3M',
+    logo: null,
     category: 'seguridad',
     description: 'Productos de seguridad industrial y protección personal de alta tecnología.',
     website: 'https://www.3m.com.ar',

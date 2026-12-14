@@ -17,12 +17,18 @@ const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     >
       {/* Imagen */}
       <div className="relative h-56 overflow-hidden p-4" style={{ backgroundColor: 'var(--app-bg)' }}>
-        <img
-          src={product.image || 'https://via.placeholder.com/400x300?text=Producto'}
-          alt={product.name}
-          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-          loading="lazy"
-        />
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-sm" style={{ color: 'var(--app-text-muted)' }}>
+            Foto no disponible
+          </div>
+        )}
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1">
