@@ -6,5 +6,7 @@
     var theme = stored || (prefersDark ? 'dark' : 'light');
     if (theme === 'dark') document.documentElement.classList.add('dark');
     document.documentElement.style.colorScheme = theme;
-  } catch (e) {}
+  } catch {
+    // Sin acceso a localStorage (modo privado estricto): queda el tema claro.
+  }
 })();

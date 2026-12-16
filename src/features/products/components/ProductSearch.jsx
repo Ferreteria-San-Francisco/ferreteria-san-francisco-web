@@ -1,22 +1,32 @@
-import { useState, useEffect } from 'react';
-import { useDebounce } from '../../../shared/hooks/useDebounce';
+import { useEffect, useRef, useState } from 'react';
 import { useProductFilters } from '../hooks/useProductFilters';
+
+// Espera a que el usuario deje de escribir antes de actualizar la URL.
+const ESPERA_MS = 400;
 
 export default function ProductSearch() {
   const { filters, setFilter } = useProductFilters();
   const [inputValue, setInputValue] = useState(filters.search);
-  const debouncedSearch = useDebounce(inputValue, 400);
+  const temporizador = useRef(null);
 
-  useEffect(() => {
-    setFilter('search', debouncedSearch);
-  }, [debouncedSearch]);
+  // Si el componente se desmonta con una búsqueda pendiente, se cancela.
+  useEffect(() => () => clearTimeout(temporizador.current), []);
+
+  // Se busca solo cuando el usuario escribe (antes se disparaba también al cargar
+  // la página y volvía el catálogo a la página 1).
+  const handleChange = (e) => {
+    const valor = e.target.value;
+    setInputValue(valor);
+    clearTimeout(temporizador.current);
+    temporizador.current = setTimeout(() => setFilter('search', valor), ESPERA_MS);
+  };
 
   return (
     <div className="relative">
       <input
         type="text"
         value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
+        onChange={handleChange}
         placeholder="Buscar productos..."
         className="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
       />
